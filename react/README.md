@@ -14,6 +14,18 @@ absolute path, which cannot exist here without root). On a machine with
 GTK 4.14+ and WebKitGTK 6.0 installed, `go run .` is enough and none of that
 applies.
 
+## The thing React buys here: the layout mirrors
+
+Choosing العربية sets `document.documentElement.dir = "rtl"` and the whole
+window turns over: header, card, pills, chips, footer. One attribute, no second
+stylesheet, and the native build cannot do this with a string.
+
+![Arabic: the whole layout mirrored](../screenshots/react/4-arabic-rtl.png)
+
+*العربية: the greeting in Arabic, and the entire layout mirrored right to left.
+The headline, the clock, the chips and the footer keep `dir="ltr"`, or their
+punctuation moves to the wrong end.*
+
 ## Versions
 
 - MyGo `v1.0.0-beta.13` (`github.com/egoist/mygo`), Go `1.27.5`
@@ -47,18 +59,32 @@ the language chosen, and the direction to lay it out in.
 The built page is embedded in the Go binary (`//go:embed all:dist` plus
 `mygo.SetFrontend`), so the app ships as one file.
 
+![The window as it opens](../screenshots/react/1-hello-world.png)
+
+*The window as it opens: the sky, the stars, the Cairo clock from Go's event,
+and the facts Go reported at startup.*
+
+<table>
+  <tr>
+    <td width="50%"><img src="../screenshots/react/3-confetti.png" alt="confetti after Say hello"></td>
+    <td width="50%"><img src="../screenshots/react/5-resized.png" alt="resized to 880x600"></td>
+  </tr>
+  <tr>
+    <td><i>Say hello: confetti on a canvas over the page, the toast, the count, and <code>Studio.sayHello</code> with its round trip in the footer.</i></td>
+    <td><i>Resized to 880x600, still in Arabic: the mirroring holds.</i></td>
+  </tr>
+</table>
+
 ## What React adds over the native version
 
 - Gradient text on the headline (`background-clip: text`).
 - A frosted glass card over the sky (`backdrop-filter: blur(18px)`).
-- Real RTL: `document.documentElement.dir = "rtl"` mirrors the header, the
-  card, the pills, the chips and the footer from one attribute. Strings that
-  are technical (the headline, the clock, the chips, the footer) carry
-  `dir="ltr"` so their punctuation does not move.
+- Real RTL, as above.
 - A canvas starfield and canvas confetti that keep animating while React
   renders, because neither is in React's tree.
 - A live IPC meter in the footer: every call to Go is timed in JavaScript and
-  the last one is shown with its round trip.
+  the last one is shown with its round trip. That is what the
+  `Studio.greet → 68.00 ms` line in the screenshots is.
 
 ## Run it
 
@@ -68,16 +94,6 @@ The built page is embedded in the Go binary (`//go:embed all:dist` plus
 
 `run.sh` expects Bun, the Go toolchain and the prefix (`$SR`,
 `/home/sandbox/sysroot` by default).
-
-## Screenshots
-
-`screenshots/react/`, captured from the running window on a virtual display:
-
-- `1-hello-world.png` the window as it opens
-- `2-hello-sabry.png` after typing a name, with the IPC meter
-- `3-confetti.png` after Say hello: confetti, toast, the count
-- `4-arabic-rtl.png` after choosing العربية: the layout mirrored
-- `5-resized.png` resized to 880x600
 
 ## Two things worth knowing
 

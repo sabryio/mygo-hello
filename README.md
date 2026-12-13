@@ -12,12 +12,20 @@ Both show a night sky, a greeting that follows the hour in Cairo, the name
 typed in the field and the language chosen, confetti, a toast and a live
 Cairo clock. The greeting, the clock and the facts come from Go in both.
 
-| | native (root) | react/ |
-|---|---|---|
-| interface | MyGo's own toolkit, `ui` + `style` | React 19 in WebKitGTK 6.0 |
-| how the page reaches Go | it is Go: signals and direct calls | `mygo generate` writes `src/mygo.ts`, a typed client |
-| runs on this machine | GTK 4.14+ (private prefix here) | GTK 4.14+ and WebKitGTK 6.0 (private prefix here) |
-| binary | 19 MB, 14.5 MB stripped | 16 MB, frontend embedded |
+## Side by side
+
+The same moment in both builds: the name typed, the greeting changed.
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/native/1-hello-sabry.png" alt="native UI, the name typed"></td>
+    <td width="50%"><img src="screenshots/react/2-hello-sabry.png" alt="React in the webview, the name typed"></td>
+  </tr>
+  <tr>
+    <td><b>Native UI</b><br>MyGo's own toolkit, <code>ui</code> + <code>style</code>. It is Go: signals and direct calls, no page, no bridge.</td>
+    <td><b>React in the webview</b><br>React 19 in WebKitGTK 6.0. The page reaches Go through <code>src/mygo.ts</code>, the typed client <code>mygo generate</code> writes.</td>
+  </tr>
+</table>
 
 ## What it is
 
@@ -28,6 +36,21 @@ name typed in the field and the language (English, العربية, Français, �
 `Say hello` throws 170 pieces of confetti, each a path the painter fills, and
 posts a toast. The clock is Cairo time, with tzdata embedded so it reads
 Cairo's hour on any machine.
+
+![The window as it opens](screenshots/native/0-hello-world.png)
+
+*The window as it opens: the sky, the stars, the greeting for the hour in Cairo.*
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/native/2-confetti.png" alt="confetti after Say hello"></td>
+    <td width="50%"><img src="screenshots/native/3-arabic.png" alt="the greeting in Arabic"></td>
+  </tr>
+  <tr>
+    <td><i>Say hello: 170 pieces of confetti, the toast, and the count.</i></td>
+    <td><i>العربية: the greeting written and shaped in Arabic.</i></td>
+  </tr>
+</table>
 
 ## Versions
 
@@ -49,15 +72,9 @@ prefix's own loader, with no root and nothing installed system-wide:
 the Go toolchain on `PATH`; on a machine with GTK 4.14+ installed, `go run .`
 is all it takes.
 
-## Screenshots
+![Resized to 880x600](screenshots/native/4-resized.png)
 
-`screenshots/native/`, captured from the running window on a virtual display:
-
-- `0-hello-world.png` the window as it opens
-- `1-hello-sabry.png` after typing a name
-- `2-confetti.png` after Say hello: confetti, toast, the count
-- `3-arabic.png` after choosing العربية
-- `4-resized.png` resized to 880x600
+*Resized to 880x600: the layout reflows and the sky is repainted at the new size.*
 
 ## Performance
 
