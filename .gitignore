@@ -1,0 +1,16 @@
+# build output
+/hello
+/hello-react
+/react/hello-react
+/react/src/dist/
+/react/src/node_modules/
+/react/src/build/
+/react/build/
+
+# Go test binaries
+*.test
+
+# editors and systems
+.DS_Store
+.idea/
+.vscode/
